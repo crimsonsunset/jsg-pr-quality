@@ -134,19 +134,19 @@ account, not a GitHub App re-home.
 
 Resolve the GitHub owner from `origin` (`github.com/<owner>/<repo>`).
 
-| Owner | Account | Action |
-| --- | --- | --- |
-| `crimsonsunset` | `crimsonsunset` (`thecrimsonsunset@gmail.com`) | Use this. Tell the user. Do **not** ask. |
-| anything else | unknown | **Stop.** Ask which account. Recommend `crimsonsunset` unless the PR author is a different GitHub user than the one linked to that Cursor account. |
+| Owner           | Account                                        | Action                                                                                                                                             |
+| --------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `crimsonsunset` | `crimsonsunset` (`thecrimsonsunset@gmail.com`) | Use this. Tell the user. Do **not** ask.                                                                                                           |
+| anything else   | unknown                                        | **Stop.** Ask which account. Recommend `crimsonsunset` unless the PR author is a different GitHub user than the one linked to that Cursor account. |
 
 When asking, offer only these four (same labels as `cursor-account-watch.sh`):
 
-| Label | Email | Env key in `~/.config/cursor-worker.env` |
-| --- | --- | --- |
-| `personal` | `jsangio1@gmail.com` | `PERSONAL_KEY` |
-| `s2h` | `jsangiorgio@sync2hire.com` | `S2H_KEY` |
-| `crimsonsunset` | `thecrimsonsunset@gmail.com` | `CRIMSONSUNSET_KEY` |
-| `work` | `work.jsangio1@gmail.com` | `WORK_KEY` |
+| Label           | Email                        | Env key in `~/.config/cursor-worker.env` |
+| --------------- | ---------------------------- | ---------------------------------------- |
+| `personal`      | `jsangio1@gmail.com`         | `PERSONAL_KEY`                           |
+| `s2h`           | `jsangiorgio@sync2hire.com`  | `S2H_KEY`                                |
+| `crimsonsunset` | `thecrimsonsunset@gmail.com` | `CRIMSONSUNSET_KEY`                      |
+| `work`          | `work.jsangio1@gmail.com`    | `WORK_KEY`                               |
 
 Do not guess `s2h` from a Sync2Hire remote. Orgs and GitHub users do not map 1:1
 to Cursor accounts. The user picks.
@@ -171,6 +171,7 @@ to Cursor accounts. The user picks.
 
    This endpoint is documented as a **team admin** API. On Individual Ultra it
    often 401/403. That is expected. Do not retry with a different account's key.
+
 3. If the API fails, open
    [Bugbot Automations](https://cursor.com/automations/from-cursor/bugbot) and
    tell the user to enable this repo while signed into the chosen account.
