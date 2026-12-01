@@ -128,11 +128,15 @@ jobs:
         if: inputs.package-manager == 'pnpm'
         continue-on-error: true
         run: pnpm run ${{ inputs.lint-script }}
+      # Inline comments only (fail_level: none); the lint gate is the step above. The action
+      # downloads the reviewdog binary each run, and a failed download ("reviewdog: not found",
+      # exit 127) must not fail the job.
       - name: ESLint reviewdog
         if: >
           always() &&
           inputs.run-reviewdog &&
           github.event.pull_request.head.repo.full_name == github.repository
+        continue-on-error: true
         uses: reviewdog/action-eslint@556a3fdaf8b4201d4d74d406013386aa4f7dab96 # v1.34.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
