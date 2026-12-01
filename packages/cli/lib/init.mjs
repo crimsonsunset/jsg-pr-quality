@@ -283,11 +283,7 @@ export async function runInit(opts) {
     renderReviewStandards(readTemplate('review-standards.md'), identity),
     opts,
   );
-  writeFileSafe(
-    path.join(opts.cwd, '.cursor', 'BUGBOT.md'),
-    readTemplate('BUGBOT.md'),
-    opts,
-  );
+  writeFileSafe(path.join(opts.cwd, '.cursor', 'BUGBOT.md'), readTemplate('BUGBOT.md'), opts);
 
   const knipCandidates = [
     'knip.json',
